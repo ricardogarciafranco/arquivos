@@ -14,20 +14,19 @@ struct Endereco
     char cep[8];
     char lixo[2];
 };
-
 typedef struct Endereco End;
 
 int main(int argc, char *argv[]) {
-    FILE *f;
+    FILE *entrada;
     if (argc != 2) 
     {
         fprintf(stderr, "Uso correto: %s <CEP>\n", argv[0]);
         return 1;
     }
 
-    f = fopen("cep_ordenado.dat", "rb");
+    entrada = fopen("cep_ordenado.dat", "rb");
     
-    if (f == NULL) 
+    if (entrada == NULL) 
     {
         fprintf(stderr, "Erro ao abrir cep_ordenado.dat\n");
         return 1;
@@ -35,14 +34,14 @@ int main(int argc, char *argv[]) {
 
     printf("Tamanho do registro: %ld bytes\n\n", sizeof(Endereco));
 
-    fseek(f, 0, SEEK_END);
-    long tamanhoBytes = ftell(f);
+    fseek(entrada, 0, SEEK_END);
+    long tamanhoBytes = ftell(entrada);
     long tamanhoRegistros = tamanhoBytes / (long)sizeof(Endereco);
 
     long inicio = 0;
     long fim = tamanhoRegistros - 1;
     int c = 0;
-    Endereco e;
+    End e;
     int qt;
 
     while (inicio <= fim) 
@@ -54,8 +53,7 @@ int main(int argc, char *argv[]) {
 
         if (strncmp(argv[1], e.cep, 8) == 0) 
         {
-            printf("%.72s\n%.72s\n%.72s\n%.72s\n%.2s\n%.8s\n",
-                   e.logradouro, e.bairro, e.cidade, e.uf, e.sigla, e.cep);
+            printf("%.72s\n%.72s\n%.72s\n%.72s\n%.2s\n%.8s\n", e.logradouro, e.bairro, e.cidade, e.uf, e.sigla, e.cep);
             break;
         } else if (strncmp(argv[1], e.cep, 8) > 0) 
         {
@@ -66,7 +64,7 @@ int main(int argc, char *argv[]) {
         }
     }
 
-    fclose(f);
+    fclose(entrada);
     printf("Registros lidos: %d\n", c);
     return 0;
 }
